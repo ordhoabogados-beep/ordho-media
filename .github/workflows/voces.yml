@@ -1,0 +1,35 @@
+name: Generar voces
+on:
+  push:
+    paths: ["tts/guion*.json", ".github/workflows/voces.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar Piper y voces
+        run: |
+          pip install piper-tts
+          mkdir -p voces
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/es
+          for v in es_MX/claude/high/es_MX-claude-high es_MX/ald/medium/es_MX-ald-medium es_AR/daniela/high/es_AR-daniela-high es_ES/sharvard/medium/es_ES-sharvard-medium; do
+            n=$(basename $v)
+            curl -sL -o voces/$n.onnx "$base/$v.onnx"
+            curl -sL -o voces/$n.onnx.json "$base/$v.onnx.json"
+          done
+          ls -la voces
+      - name: Generar
+        run: python tts/generar.py
+      - name: Guardar
+        run: |
+          git config user.name "ordho-bot"
+          git config user.email "ordho-bot@users.noreply.github.com"
+          git add tts/out
+          git commit -m "Voces generadas" || echo "Sin cambios"
+          git push

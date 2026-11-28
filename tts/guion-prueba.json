@@ -1,0 +1,7 @@
+[
+ {"id": "claude", "voz": "es_MX-claude-high", "texto": "Hola, soy tu amigo abogado. ¿Te pueden cobrar la propina sin preguntarte? Te cuento."},
+ {"id": "ald", "voz": "es_MX-ald-medium", "texto": "Hola, soy tu amigo abogado. ¿Te pueden cobrar la propina sin preguntarte? Te cuento."},
+ {"id": "daniela", "voz": "es_AR-daniela-high", "texto": "Hola, soy tu amiga abogada. Te cuento: la propina es voluntaria, y te tienen que preguntar."},
+ {"id": "sharvard0", "voz": "es_ES-sharvard-medium", "speaker": 0, "texto": "Hola, soy tu amiga abogada. Te cuento: la propina es voluntaria, y te tienen que preguntar."},
+ {"id": "sharvard1", "voz": "es_ES-sharvard-medium", "speaker": 1, "texto": "Hola, soy tu amiga abogada. Te cuento: la propina es voluntaria, y te tienen que preguntar."}
+]
