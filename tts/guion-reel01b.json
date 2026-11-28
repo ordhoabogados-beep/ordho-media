@@ -1,0 +1,44 @@
+[
+ {
+  "id": "01",
+  "voz": "es_MX-claude-high",
+  "length_scale": 0.86,
+  "texto": "Oye... ¿me cobraron la propina sin preguntarme?"
+ },
+ {
+  "id": "02",
+  "voz": "es_AR-daniela-high",
+  "length_scale": 0.88,
+  "texto": "Te cuento: la propina es voluntaria."
+ },
+ {
+  "id": "03",
+  "voz": "es_MX-claude-high",
+  "length_scale": 0.86,
+  "texto": "¿O sea que no estoy obligado a pagarla?"
+ },
+ {
+  "id": "04",
+  "voz": "es_AR-daniela-high",
+  "length_scale": 0.88,
+  "texto": "No. Antes de facturar, te tienen que preguntar si la quieres incluir, y cuánto."
+ },
+ {
+  "id": "05",
+  "voz": "es_MX-claude-high",
+  "length_scale": 0.86,
+  "texto": "¿Y si ya me la cobraron?"
+ },
+ {
+  "id": "06",
+  "voz": "es_AR-daniela-high",
+  "length_scale": 0.88,
+  "texto": "Pides que la quiten de la cuenta. Así de simple."
+ },
+ {
+  "id": "07",
+  "voz": "es_MX-claude-high",
+  "length_scale": 0.86,
+  "texto": "¡Guárdalo, y envíaselo a quien siempre paga sin mirar la cuenta!"
+ }
+]
