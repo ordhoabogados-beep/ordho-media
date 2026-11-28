@@ -1,5 +1,5 @@
 from art import *
-from pieces import disp, sans, pill, root, block, accent, FEED
+from pieces import disp, sans, pill, root, block, accent, FEED, ch
 
 
 def car(x, y, s=1.0, c=G, win=M):
@@ -54,7 +54,7 @@ def receipt_tip(x, y, s=1.0, rot=-6):
             f'<rect x="{x+34*s:.0f}" y="{y+400*s:.0f}" width="{252*s:.0f}" height="{4*s:.0f}" fill="{B}"/></g>')
 
 
-def frase_slide(n, frase, verdad, extra, bg, art_scene, title):
+def frase_slide(n, frase, verdad, extra, bg, art_scene, title, char=None):
     W, H = FEED
     dark = bg == B
     fg, tc, gold = (M, M, G) if dark else (B, T, GD)
@@ -69,6 +69,8 @@ def frase_slide(n, frase, verdad, extra, bg, art_scene, title):
                     f'<p style="{sans(34, gold, 700)}letter-spacing:1px;margin-top:10px;">La verdad:</p>'
                     f'<p style="{sans(42, tc, 600)}max-width:600px;">{verdad}</p>'
                     + (f'<p style="{sans(32, tc, 500)}max-width:560px;opacity:0.9;">{extra}</p>' if extra else ""), 26)
+    if char:
+        content = ch(*char) + content
     return root(W, H, bg, art, content, title)
 
 
@@ -77,9 +79,9 @@ def viral():
     s = []
     # Portada
     art = frame(W, H, G) + confetti(W, H, 80, [G, M, R], seed=101, avoid=[(80, 110, 1000, 640), (80, 1130, 1000, 1250)])
-    art += receipt_tip(110, 690, 0.9, rot=-10) + ticket(440, 780, 1.0, rot=6) + keys(760, 1000, 0.9)
-    art += f'<g transform="rotate(-8 820 760)"><rect x="700" y="700" width="260" height="110" rx="18" fill="none" stroke="{G}" stroke-width="8"/><text x="830" y="775" text-anchor="middle" font-family="Inter" font-weight="800" font-size="46" letter-spacing="4" fill="{G}">FALSO</text></g>'
-    content = block(96, 140, 888, f'<h1 style="{disp(112, M)}">4 frases que te dicen como si fueran ley… {accent("y no lo son", G)}</h1>', 0)
+    art += receipt_tip(100, 700, 0.85, rot=-10) + ticket(380, 820, 0.95, rot=6)
+    art += f'<g transform="rotate(-8 520 720)"><rect x="400" y="670" width="250" height="104" rx="18" fill="none" stroke="{G}" stroke-width="8"/><text x="525" y="742" text-anchor="middle" font-family="Inter" font-weight="800" font-size="44" letter-spacing="4" fill="{G}">FALSO</text></g>'
+    content = ch("el-ojo", 760, 560, 590) + block(96, 140, 888, f'<h1 style="{disp(112, M)}">4 frases que te dicen como si fueran ley… {accent("y no lo son", G)}</h1>', 0)
     content += (f'<div style="position:absolute;left:96px;right:96px;top:1150px;display:flex;justify-content:space-between;align-items:center;">'
                 f'<p style="{sans(30, M, 600)}max-width:540px;">¿Cuántas te han dicho a ti?</p>'
                 f'{pill("Desliza →", G, B, 32)}</div>')
@@ -88,19 +90,19 @@ def viral():
     s.append(frase_slide(1, "La propina ya viene incluida.",
                          "La propina es voluntaria. Antes de facturar te tienen que preguntar si la quieres incluir y cuánto.",
                          "Si te la cobraron sin preguntar, puedes pedir que la quiten de la cuenta.",
-                         M, receipt_tip(720, 860, 0.85, rot=8), "Viral · 1 Propina"))
+                         M, receipt_tip(560, 1010, 0.5, rot=-8), "Viral · 1 Propina", ("el-seguro", 780, 640, 600)))
     s.append(frase_slide(2, "No respondemos por daños ni robos.",
                          "Ese letrero no le quita al parqueadero el deber de cuidar tu vehículo mientras está a su cargo.",
                          "Guarda el tiquete: ahí consta que lo dejaste y en qué estado.",
-                         B, car(560, 1060, 0.95) + ticket(700, 860, 0.8, rot=-8), "Viral · 2 Parqueadero"))
+                         B, car(470, 1100, 0.62), "Viral · 2 Parqueadero", ("ella-tecuento", 760, 640, 600)))
     s.append(frase_slide(3, "Para arrendarte, déjame un depósito.",
                          "En arriendos de vivienda no te pueden exigir un depósito en dinero como garantía.",
                          "Lo único que pueden pedir aparte es una garantía para los servicios públicos.",
-                         M, bill(700, 960, 1.0, rot=-12) + bill(760, 1060, 1.0, rot=6, c=G) + keys(740, 1180, 0.8, c=GD), "Viral · 3 Depósito"))
+                         M, bill(470, 1080, 0.75, rot=-12) + bill(520, 1150, 0.75, rot=6, c=G), "Viral · 3 Depósito", ("ella-llaves", 790, 640, 600)))
     s.append(frase_slide(4, "Es mi apartamento, entro cuando quiera.",
                          "Si lo arrendaste, para entrar necesitas el permiso de quien vive ahí, salvo una emergencia real.",
                          "",
-                         B, door(700, 820, 0.95), "Viral · 4 Entrar sin permiso"))
+                         B, door(560, 900, 0.62), "Viral · 4 Entrar sin permiso", ("el-firme", 800, 640, 600)))
 
     # Resumen para guardar
     art = frame(W, H, B) + confetti(W, H, 18, [G, R], seed=111, avoid=[(60, 60, 1020, 1290)])
@@ -117,8 +119,8 @@ def viral():
     s.append(root(W, H, M, art, content, "Viral · Resumen"))
 
     # CTA
-    art = frame(W, H, G) + confetti(W, H, 60, [G, M, R], seed=121, avoid=[(80, 100, 1000, 900), (80, 1190, 1000, 1290)]) + receipt_tip(130, 960, 0.5, rot=-8) + car(360, 1010, 0.62) + door(690, 940, 0.42) + keys(860, 1080, 0.6)
-    content = block(110, 170, 860, f'<h2 style="{disp(108, M)}">¿Cuál de estas {accent("te han dicho", G)} a ti?</h2>'
+    art = frame(W, H, G) + confetti(W, H, 60, [G, M, R], seed=121, avoid=[(80, 100, 1000, 900), (80, 1190, 1000, 1290)]) 
+    content = ch("el-hola", 560, 880, 340) + ch("ella-saluda", 790, 870, 350) + block(110, 170, 860, f'<h2 style="{disp(108, M)}">¿Cuál de estas {accent("te han dicho", G)} a ti?</h2>'
                     f'<p style="{sans(40, M)}">Comenta el número. Y envíaselo a quien está por arrendar o siempre deja el carro en parqueadero.</p>'
                     f'<div style="display:flex;gap:18px;margin-top:20px;">' + "".join(
                         f'<div style="width:110px;height:110px;border-radius:55px;border:4px solid {G};display:flex;align-items:center;justify-content:center;{disp(60, G, opsz=11)}">{i}</div>' for i in range(1, 5))

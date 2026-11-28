@@ -1,19 +1,22 @@
 from art import *
-from pieces import disp, sans, pill, root, block, accent, FEED
+from pieces import disp, sans, pill, root, block, accent, FEED, ch
 from viral import car, ticket, keys, door
 
 
-def meme(top_lines, scene_bg, scene, caption_bold, caption, title):
+def meme(top_lines, scene_bg, scene, caption_bold, caption, title, char=None):
     """Plantilla de meme con marca: arriba la situación, abajo la escena, cierre con el paso a seguir."""
     W, H = FEED
     art = frame(W, H, G)
-    art += f'<rect x="70" y="440" width="940" height="620" rx="30" fill="{scene_bg}"/>' + scene
+    art += f'<rect x="70" y="440" width="940" height="620" rx="30" fill="{scene_bg}"/>'
+    art += (f'<g transform="translate(40 150) scale(0.72)">{scene}</g>' if char else scene)
     lines = "".join(
         f'<p style="{sans(46, M, 700)}line-height:1.25;"><span style="color:{G}">{who}</span> {txt}</p>' for who, txt in top_lines)
     content = block(96, 110, 888, lines, 22)
     content += block(96, 1095, 888,
                      f'<p style="{disp(48, M, opsz=11)}">{caption_bold}</p>'
                      f'<p style="{sans(30, G, 700)}">{caption}</p>', 10)
+    if char:
+        content = ch(char, 730, 470, 580) + content
     return root(W, H, B, art, content, title)
 
 
@@ -34,7 +37,7 @@ def memes():
     out.append(meme([("Mi emprendimiento:", "logo, empaques, Instagram, clientes…"),
                      ("El registro de la marca:", "")],
                     BL, scene, "Tener todo listo no es lo mismo que tener la marca a tu nombre.",
-                    "Escríbenos MARCA y revisamos si tu nombre está libre.", "Meme · Marca"))
+                    "Escríbenos MARCA y revisamos si tu nombre está libre.", "Meme · Marca", "ella-marca"))
 
     # 2 · Arriendo (arrendador)
     days = ""
@@ -50,7 +53,7 @@ def memes():
     out.append(meme([("El arrendatario:", "«Ya casi te pago.»"),
                      ("El calendario:", "")],
                     BL, scene, "Esperar sin hacer nada también tiene costo.",
-                    "Escríbenos ARRIENDO y te decimos qué sí puedes hacer.", "Meme · Arriendo"))
+                    "Escríbenos ARRIENDO y te decimos qué sí puedes hacer.", "Meme · Arriendo", "el-piensa-b"))
 
     # 3 · Centrales de riesgo
     scene = (f'<g>{folder(170, 640, 1.4, c=G, label="HISTORIAL", lc=B, paper=M)}'
@@ -60,5 +63,5 @@ def memes():
     out.append(meme([("Yo:", "«Es una deuda pequeñita, eso nadie la ve.»"),
                      ("Mi historial crediticio:", "")],
                     BL, scene, "Una deuda pequeña también puede quedar en tu historial.",
-                    "Escríbenos REPORTE y revisamos tu caso contigo.", "Meme · Centrales"))
+                    "Escríbenos REPORTE y revisamos tu caso contigo.", "Meme · Centrales", "el-aviso-b"))
     return out

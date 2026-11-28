@@ -36,6 +36,15 @@ def handle(color, w, h, bottom=78):
             f'{sans(26, color, 600)}letter-spacing:3px;">@ORDHO_ABOGADOS</div>')
 
 
+import os as _os
+CHAR_BASE = _os.environ.get("ORDHO_CHARS", "/home/claude/chars/lib")
+
+
+def ch(name, x, y, h):
+    return (f'<img src="file://{CHAR_BASE}/{name}.png" alt="" '
+            f'style="position:absolute;left:{x}px;top:{y}px;height:{h}px;">')
+
+
 def accent(t, c):
     return f'<span style="color:{c}">{t}</span>'
 
@@ -147,8 +156,8 @@ def c05():
 
     # 8 · Borgoña CTA dorado
     art = frame(W, H, G) + confetti(W, H, 60, [G, M, R], seed=31, avoid=[(80, 100, 1000, 1000), (80, 1200, 1000, 1290)])
-    art += folder(380, 980, 1.0, c=G, label="REPORTE", lc=B, paper=M)
-    content = block(110, 170, 860, f'<h2 style="{disp(112, M)}">¿Pagaste y algo {accent("no cuadra", G)}?</h2>'
+    art += folder(150, 990, 1.0, c=G, label="REPORTE", lc=B, paper=M)
+    content = ch("ella-despide", 700, 760, 450) + block(110, 170, 860, f'<h2 style="{disp(112, M)}">¿Pagaste y algo {accent("no cuadra", G)}?</h2>'
                     f'<p style="{sans(40, M)}">Escríbenos <b style="color:{G}">REPORTE</b> por DM. Revisamos tu historial contigo y te explicamos tus opciones en palabras simples.</p>'
                     + pill("Escribe REPORTE por DM", G, B, 36, "align-self:flex-start;margin-top:14px;"), 36)
     content += (f'<p style="position:absolute;left:0;width:{W}px;top:1235px;text-align:center;{sans(28, M, 600)}">'
