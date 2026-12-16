@@ -34,7 +34,7 @@ def reporter(name, right, h, head_fx, flag_bg, flag_fg, top=None, side=-1):
     y = top if top is not None else H - h * 0.9
     hx = x + w * head_fx
     mx, my = hx + side * h * 0.11, y + h * 0.2
-    return ch(name, round(x), round(y), h) + mic(round(mx), round(my), flag_bg, flag_fg, lean=-side)
+    return ch(name, round(x), round(y), h)
 
 
 def table(rows, fg, num, line, size=34, nsize=44, bold_last=False):
@@ -118,7 +118,7 @@ def salario():
     s.append(root(W, H, M, frame(W, H, B), content, "Salario 2027 · Empleador"))
 
     # 7 · Cierre (los dos, un micrófono entre ambos)
-    content = (ch("el-hola", 300, 760, 700) + ch("ella-saluda", 560, 750, 720) + mic(560, 920, G, B, lean=0)
+    content = (ch("el-hola", 300, 760, 700) + ch("ella-saluda", 560, 750, 720)
                + block(110, 140, 860,
         f'<h2 style="{disp(100, M)}">Guárdalo para la {accent("primera nómina", G)} de 2027</h2>'
         f'<p style="{sans(38, M)}">Y envíaselo a quien gana el mínimo o a quien paga una nómina.</p>'
