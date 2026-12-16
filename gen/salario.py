@@ -37,14 +37,14 @@ def reporter(name, right, h, head_fx, flag_bg, flag_fg, top=None, side=-1):
     return ch(name, round(x), round(y), h)
 
 
-def table(rows, fg, num, line, size=34, nsize=44, bold_last=False):
+def table(rows, fg, num, line, size=34, nsize=46, bold_last=False):
     out = ""
     for i, (a, b) in enumerate(rows):
         last = bold_last and i == len(rows) - 1
         out += (f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:20px 0;'
                 f'border-bottom:2px solid {line};">'
                 f'<p style="{sans(size, fg, 800 if last else 500)}">{a}</p>'
-                f'<p style="{disp(nsize + (6 if last else 0), num, opsz=11)}white-space:nowrap;">{b}</p></div>')
+                f'<p style="{sans(nsize + (4 if last else 0), num, 800)}white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;">{b}</p></div>')
     return f'<div style="display:flex;flex-direction:column;">{out}</div>'
 
 
@@ -60,7 +60,7 @@ def salario():
     content = reporter("el-explica", 1040, 900, 0.5, G, B) + block(CX, 130, 600,
         live(G, B) +
         f'<h1 style="{disp(100, M)}">Así queda el salario mínimo en 2027</h1>'
-        f'<p style="{disp(104, G)}white-space:nowrap;">$1.927.746</p>'
+        f'<p style="{sans(104, G, 800)}white-space:nowrap;letter-spacing:-2px;">$1.927.746</p>'
         f'<p style="{sans(42, M, 700)}">Sube 10,1 %</p>'
         f'<p style="{sans(32, M, 500)}max-width:500px;margin-top:40px;">Te lo explicamos en palabras simples. Guárdalo y envíaselo a quien gana el mínimo.</p>'
         f'<div style="margin-top:6px;">{pill("Desliza →", G, B, 32)}</div>', 24)
@@ -73,7 +73,7 @@ def salario():
         f'<p style="{sans(34, GD, 700)}">Te cuento:</p>'
         f'<h2 style="{disp(86, B)}">así quedan las cifras</h2>'
         f'<div style="margin-top:20px;">{table(rows, T, B, MD)}</div>'
-        f'<p style="{sans(28, T, 500)}margin-top:20px;opacity:0.85;">Rigen desde el 1 de enero de 2027. En 2026 eran $1.750.905 de salario y $249.095 de auxilio.</p>', 18)
+        f'<p style="{sans(30, T, 500)}margin-top:20px;">Rigen desde el 1 de enero de 2027. En 2026 eran $1.750.905 de salario y $249.095 de auxilio.</p>', 18)
     s.append(root(W, H, M, frame(W, H, B), content, "Salario 2027 · Cifras"))
 
     # 3 · Auxilio de transporte
@@ -81,7 +81,7 @@ def salario():
         f'<p style="{sans(34, G, 700)}">Ojo con esto</p>'
         f'<h2 style="{disp(80, M)}">¿A quién le pagan el auxilio de transporte?</h2>'
         f'<div style="background:{BL};border-radius:28px;padding:32px 34px;margin-top:16px;">'
-        f'<p style="{sans(38, M, 500)}">A quien gane <b style="color:{G}">hasta 2 salarios mínimos</b>: hasta $3.855.492 al mes en 2027.</p></div>'
+        f'<p style="{sans(38, M, 500)}">A quien gane <b style="color:{G}">hasta 2 salarios mínimos</b>: hasta <b style="white-space:nowrap">$3.855.492</b> al mes en 2027.</p></div>'
         f'<p style="{sans(34, M, 500)}margin-top:8px;max-width:520px;">No cuenta para los aportes a salud y pensión, pero sí para liquidar la prima y las cesantías.</p>', 22)
     s.append(root(W, H, B, frame(W, H, G), content, "Salario 2027 · Auxilio"))
 
@@ -100,8 +100,8 @@ def salario():
     content = reporter("el-senala-b", 1050, 840, 0.72, G, B, top=700) + block(CX, 120, CW,
         f'<p style="{sans(34, G, 700)}">Valor de la hora</p>'
         f'<h2 style="{disp(78, M)}">Así quedan las horas extra y los recargos</h2>'
-        f'<div style="margin-top:10px;">{table(rows, M, G, BL, size=32, nsize=42)}</div>'
-        f'<p style="{sans(26, M, 500)}margin-top:16px;opacity:0.85;">Con jornada de 42 horas semanales. La noche empieza a las 7 p. m. Desde julio de 2027, el recargo de domingo o festivo sube al 100 %.</p>', 14)
+        f'<div style="margin-top:10px;">{table(rows, M, G, BL, size=32, nsize=44)}</div>'
+        f'<p style="{sans(28, M, 500)}margin-top:16px;">Con jornada de 42 horas semanales. La noche empieza a las 7 p. m. Desde julio de 2027, el recargo de domingo o festivo sube al 100 %.</p>', 14)
     s.append(root(W, H, B, frame(W, H, G), content, "Salario 2027 · Horas"))
 
     # 6 · Si tienes empleados
@@ -112,7 +112,7 @@ def salario():
                     f'<p style="{sans(34, T, 500)}">{t}</p></div>' for t in items)
     content = reporter("ella-tecuento-b", 1040, 840, 0.42, B, M) + block(CX, 130, CW,
         f'<p style="{sans(34, GD, 700)}">Si tienes empleados</p>'
-        f'<h2 style="{disp(82, B)}">Un mínimo te cuesta más que $1.927.746</h2>'
+        f'<h2 style="{disp(74, B)}">Un mínimo te cuesta más que</h2><p style="{sans(76, B, 800)}letter-spacing:-1.5px;margin-top:-8px;">$1.927.746</p>'
         f'<div style="display:flex;flex-direction:column;gap:16px;margin-top:18px;">{rows_}</div>'
         f'<p style="{sans(32, T, 600)}margin-top:12px;">Haz las cuentas antes de la primera nómina de enero.</p>', 18)
     s.append(root(W, H, M, frame(W, H, B), content, "Salario 2027 · Empleador"))
